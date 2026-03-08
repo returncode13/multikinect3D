@@ -1,0 +1,6 @@
+output/
+*.ply
+*.png
+__pycache__/
+*.pyc
+.git/
