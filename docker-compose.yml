@@ -30,7 +30,9 @@ services:
       - ROS_DOMAIN_ID=0
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     command: >
-      bash -c "source /opt/ros/humble/setup.bash && python3 kinect_ros2_node.py"
+      bash -c "source /opt/ros/humble/setup.bash &&
+      ros2 run tf2_ros static_transform_publisher 0 0 0 0 0 0 map kinect_frame &
+      python3 kinect_ros2_node.py"
 
   # RViz2 visualization (uses same image as kinect-ros2 which has rviz2)
   rviz:

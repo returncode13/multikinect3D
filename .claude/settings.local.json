@@ -18,7 +18,9 @@
       "Bash(fuser:*)",
       "Bash(# Check for any process using the kinect USB devices sudo lsof /dev/bus/usb/001/019 /dev/bus/usb/001/022 /dev/bus/usb/001/023 || echo \"\"No process holding devices\"\" # Also check if gspca module is active lsmod)",
       "Bash(docker exec:*)",
-      "Bash(docker run:*)"
+      "Bash(docker run:*)",
+      "Bash(docker ps:*)",
+      "Bash(lsusb | grep -i xbox\\\\|kinect\\\\|microsoft)"
     ]
   }
 }

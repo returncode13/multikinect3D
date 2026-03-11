@@ -115,11 +115,9 @@ class KinectPointCloudPublisher(Node):
             g = np.full(len(x), 255, dtype=np.uint8)
             b = np.full(len(x), 255, dtype=np.uint8)
 
-        # Pack RGB into single float
-        rgb_packed = np.zeros(len(x), dtype=np.float32)
-        for i in range(len(x)):
-            rgb_int = (int(r[i]) << 16) | (int(g[i]) << 8) | int(b[i])
-            rgb_packed[i] = struct.unpack('f', struct.pack('I', rgb_int))[0]
+        # Pack RGB into single float (vectorized)
+        rgb_uint32 = (r.astype(np.uint32) << 16) | (g.astype(np.uint32) << 8) | b.astype(np.uint32)
+        rgb_packed = rgb_uint32.view(np.float32)
 
         # Create point cloud data
         points = np.zeros(len(x), dtype=[
